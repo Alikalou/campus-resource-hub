@@ -1,5 +1,8 @@
 import { Link } from "react-router";
 import { useState } from "react";
+import campusIllustration from "../../assets/campus-Illustration.svg";
+import { ArrowRight, BookOpenCheck, Building2, CalendarDays, Compass, Search } from "lucide-react";
+
 
 import "./HomePage.css";
 import NavBar from "../../components/NavBar";
@@ -21,23 +24,29 @@ export default function HomePage() {
     return (
         <>
             <main className="home-page">
+
                 <section className="hero">
-                    <p className="hero-label">
-                        Campus Resource Hub
-                    </p>
+                    <div className="hero-copy">
+                        <p className="page-label">Campus Resource Hub</p>
+                        <h1> Book campus resources quickly and easily.</h1>
+                        <p className="hero-description">Discover the spaces and equipment that help campus life happen. Find a fit, choose a time, send a request.</p>
+                        <div className="hero-actions">
+                            <Link className="primary-button hero-cta" to="/resources">Explore resources <ArrowRight size={17} /></Link>
+                            {isAuthenticated && <Link className="hero-secondary" to="/bookings/mine">View my bookings</Link>}
+                        </div>
+                        <div className="hero-note"><span className="note-line" /> One place for your campus plans</div>
+                    </div>
+                    <div className="hero-art">
+                        <img
+                            src={campusIllustration}
+                            alt="Illustration of univesity campus"
+                        />
+                    </div>
+                </section>
 
-                    <h1>
-                        Book campus resources
-                        quickly and easily.
-                    </h1>
-
-                    <p className="hero-description">
-                        Browse available rooms and equipment,
-                        submit booking requests, and keep track
-                        of your bookings in one place.
-                    </p>
-
-
+                <section className="home-intro">
+                    <div><p className="page-label">Start with a search</p><h2>The right place<br />changes the day.</h2></div>
+                    <div className="intro-copy"><p>From a quiet room for focused work to the equipment your project needs, the campus directory keeps discovery simple.</p><Link to="/resources" className="text-link">Browse the directory <ArrowRight size={16} /></Link></div>
                 </section>
 
                 <section className="features">
