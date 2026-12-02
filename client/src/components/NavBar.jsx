@@ -1,7 +1,6 @@
 import {
     Link,
     useNavigate,
-    useLocation
 } from "react-router"
 
 import "../styles/Navbar.css";
@@ -20,10 +19,14 @@ const NAV_LINKS = [
         path: "/bookings/mine",
         requiresAuth: true,
     },
+    {
+        label: "Admin",
+        path: "/admin",
+        "requiresAuth": true,
+    }
 ];
 
 export default function NavBar({ onLogout }) {
-    const location = useLocation();
 
     const navigate = useNavigate();
 
@@ -43,9 +46,6 @@ export default function NavBar({ onLogout }) {
             return false;
         }
 
-        if (link.path === location.pathname) {
-            return false;
-        }
         return true;
     });
 
