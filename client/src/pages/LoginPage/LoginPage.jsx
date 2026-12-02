@@ -5,6 +5,8 @@ import {
     useNavigate,
 } from "react-router";
 
+import { Link } from "react-router";
+
 import { login } from "../../api/authApi";
 
 import "../../styles/auth.css";
@@ -130,6 +132,10 @@ export default function LoginPage() {
                             : "Sign In"}
                     </button>
                 </form>
+                <p className="auth-footer">New to the hub?
+                    <Link to="/register">Create an account</Link>
+                </p>
+
             </section>
         </main>
     );

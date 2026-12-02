@@ -1,4 +1,10 @@
 .auth-page {
+    --auth-primary: #B85D43;
+    --auth-primary-hover: #934831;
+    --auth-background: #FCF7F3;
+    --auth-text: #332923;
+    --auth-muted: #756A65;
+
     min-height: calc(100vh - 80px);
 
     display: flex;
@@ -6,8 +12,10 @@
     align-items: center;
 
     padding: 2rem;
+    box-sizing: border-box;
 
-    background-color: #f7f8fa;
+    background-color: var(--auth-background);
+    color: var(--auth-text);
 }
 
 .auth-card {
@@ -15,29 +23,82 @@
     max-width: 420px;
 
     padding: 2rem;
+    box-sizing: border-box;
 
-    background-color: white;
+    background-color: #FFFFFF;
 
-    border: 1px solid #e2e5e9;
-    border-radius: 0px;
+    border: 1px solid #E9DDD6;
+    border-radius: 0;
 
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 24px rgba(51, 41, 35, 0.06);
 }
 
 .auth-card h1 {
     margin: 0 0 0.5rem;
     font-size: 1.8rem;
+    color: var(--auth-text);
 }
 
+/* Subtitle */
 .auth-subtitle {
     margin: 0 0 2rem;
 
-    color: #666;
+    color: var(--auth-muted);
     line-height: 1.5;
 }
 
+/* Authentication form */
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+}
+
+/* Form inputs */
+.auth-page input:focus-visible {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 2px;
+}
+
+/* Primary button */
+.auth-page .primary-button {
+    background-color: var(--auth-primary);
+    border-color: var(--auth-primary);
+    color: #FFFFFF;
+}
+
+.auth-page .primary-button:hover:not(:disabled) {
+    background-color: var(--auth-primary-hover);
+    border-color: var(--auth-primary-hover);
+}
+
+/* Authentication footer */
+.auth-footer {
+    margin: 22px 0 0;
+
+    color: var(--auth-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: var(--auth-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: var(--auth-primary-hover);
+    text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 540px) {
+    .auth-page {
+        padding: 1rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
 }
