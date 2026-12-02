@@ -1,70 +1,49 @@
+.search-form--resource,
 .search-form--booking {
-    width: 950px;
+    width: 100%;
 }
 
-.search-form--resource {
-    width: 450px;
-}
-
-.search-form label {
+.search-form--resource > label,
+.search-form--booking > label {
     display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
 .search-container {
-    display: flex;
-    height: 46px;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
-    background: white;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 44px;
+    gap: 10px;
 }
 
-/* Category select */
-
-.search-container select {
-    width: 130px;
-    padding: 0 12px;
-    border: 1px solid #ddd;
-    border-right: none;
-    background: white;
-    font-size: 14px;
-    outline: none;
+.search-form--booking .search-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 44px;
 }
 
-/* Normal search input */
-
-.search-container .search-input {
-    flex: 1;
-    min-width: 0;
-    padding: 0 14px;
-    border: 1px solid #ddd;
-    font-size: 14px;
-    outline: none;
-}
-
-.search-container .search-input:focus {
-    border-color: #aaa;
-}
-
-/* DatePicker layout */
-
-.search-container .react-datepicker-wrapper {
-    flex: 1;
+.search-container .react-datepicker-wrapper,
+.search-container .react-datepicker__input-container {
+    display: block;
     min-width: 0;
 }
 
-/* Search button */
-
-.search-container button {
-    width: 60px;
-    border: 1px solid #ddd;
-    background: #f5f5f5;
-    cursor: pointer;
-    font-size: 18px;
+.search-container > button {
+    padding-inline: 10px;
 }
 
-.search-container button:hover {
-    background: #eaeaea;
+@media (max-width: 850px) {
+    .search-form--booking .search-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-form--booking .search-container > button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .search-container,
+    .search-form--booking .search-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

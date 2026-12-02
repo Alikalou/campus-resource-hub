@@ -11,9 +11,9 @@ export default function Layout() {
 
             <NavBar />
 
-            <main className="page-container">
+            <div className="app-content">
                 <Outlet />
-            </main>
+            </div>
             <Footer />
 
         </div>

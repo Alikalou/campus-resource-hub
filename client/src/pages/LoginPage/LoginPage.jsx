@@ -8,7 +8,6 @@ import {
 import { login } from "../../api/authApi";
 
 import "../../styles/auth.css";
-import "../../styles/buttons.css";
 
 
 export default function LoginPage() {

@@ -41,7 +41,7 @@ export default function SearchWithCategory({ categories, onSearch }) {
                     ))}
                 </select>
 
-                <input className="search-input"
+                <input
                     type="text"
                     value={search}
                     onChange={(event) =>
@@ -50,7 +50,7 @@ export default function SearchWithCategory({ categories, onSearch }) {
                     placeholder="Search..."
                 />
 
-                <button type="submit">
+                <button className="primary-button" type="submit" aria-label="Search resources">
                     <Search size={18} />
 
                 </button>

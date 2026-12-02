@@ -10,8 +10,6 @@ import BookingFilter from "../components/BookingFilter";
 
 import Pagination from "../components/Pagination";
 
-import "../styles/buttons.css"
-import "../styles/BookingCard.css"
 
 export default function AdminBookingsPage() {
     const [bookings, setBookings] = useState([]);
@@ -79,7 +77,11 @@ export default function AdminBookingsPage() {
     }
 
     if (isLoading) {
-        return <p>Loading bookings...</p>;
+        return (
+            <main className="page-container">
+                <p className="page-message">Loading bookings...</p>
+            </main>
+        );
     }
 
     return (
@@ -88,7 +90,7 @@ export default function AdminBookingsPage() {
             <main className="page-container">
                 <h1 className="page-header">Admin Bookings</h1>
                 {error && (
-                    <p role="alert" className="alert-error">{error}</p>
+                    <p role="alert" className="error-message">{error}</p>
                 )}
                 <section className="filter-section">
                     <BookingFilter

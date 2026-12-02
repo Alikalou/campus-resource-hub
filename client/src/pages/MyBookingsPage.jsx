@@ -78,8 +78,8 @@ export default function MyBookingsPage() {
 
     if (isLoading) {
         return (
-            <main>
-                <h1>My Bookings</h1>
+            <main className="page-container">
+                <h1 className="page-header">My Bookings</h1>
                 <p>Loading bookings...</p>
             </main>
         );
@@ -87,9 +87,9 @@ export default function MyBookingsPage() {
 
     if (error) {
         return (
-            <main>
-                <h1>My Bookings</h1>
-                <p role="alert">{error}</p>
+            <main className="page-container">
+                <h1 className="page-header">My Bookings</h1>
+                <p className="error-message" role="alert">{error}</p>
             </main>
         );
     }
@@ -101,7 +101,7 @@ export default function MyBookingsPage() {
             <h1 className="page-header">My Bookings</h1>
 
             {cancelError && (
-                <p className="alert-error" role="alert">
+                <p className="error-message" role="alert">
                     {cancelError}
                 </p>
             )}

@@ -47,7 +47,7 @@ export default function BookingFilter({ categories, onSearch }) {
                     ))}
                 </select>
 
-                <input className="search-input"
+                <input
                     type="text"
                     value={resourceName}
                     onChange={(event) =>
@@ -72,7 +72,7 @@ export default function BookingFilter({ categories, onSearch }) {
                     placeholderText="end date..."
                 />
 
-                <button type="submit">
+                <button className="primary-button" type="submit" aria-label="Filter bookings">
                     <Search size={18} />
                 </button>
             </div>

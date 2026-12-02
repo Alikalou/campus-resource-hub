@@ -4,18 +4,14 @@
 
 .resource-details-card,
 .booking-request-card {
-    padding: 1.5rem;
-
-    background-color: white;
-
-    border: 1px solid #e2e5e9;
-    border-radius: 0px;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: clamp(22px, 5vw, 38px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
 }
 
 .resource-details-card {
-    margin-bottom: 1.5rem;
+    margin-bottom: 22px;
 }
 
 .resource-details-card h1,
@@ -23,40 +19,43 @@
     margin-top: 0;
 }
 
-.resource-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+.resource-details-card .resource-details {
+    display: grid;
+    gap: 14px;
+    overflow-wrap: anywhere;
 }
 
-.resource-details p {
-    margin: 0;
+.resource-details-card .resource-details p {
+    margin: 4px 0 0;
 }
 
-.resource-label {
-    font-weight: 600;
+.resource-details-card .resource-label {
+    color: var(--muted);
+    font-weight: 700;
 }
 
 .booking-request-description {
-    margin-bottom: 1.5rem;
-    color: #6b7280;
+    color: var(--muted);
 }
 
 .booking-request-card form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.booking-message {
-    padding: 0.75rem 1rem;
-    border-radius: 0px;
+.booking-request-card form button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
 }
 
-.booking-message--error {
-    background-color: #fee2e2;
+.booking-request-card .react-datepicker-wrapper,
+.booking-request-card .react-datepicker__input-container {
+    display: block;
 }
 
-.booking-message--success {
-    background-color: #dcfce7;
+@media (max-width: 600px) {
+    .booking-request-card form {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

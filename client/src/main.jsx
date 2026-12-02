@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router";
 
 import App from "./App.jsx";
 import "./styles/global.css";
-import "./styles/common.css";
+import "./styles/buttons.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -12,7 +12,6 @@ import "./ResourceDetailsPage.css"
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
-import "../../styles/common.css";
 
 import { formatDateTimeLocal } from "../../utils/dateUtils.js";
 
@@ -98,17 +97,25 @@ export default function ResourceDetailsPage() {
         }
     }
     if (isLoading) {
-        return <p>Loading resource...</p>;
+        return (
+            <main className="page-container resource-details-page">
+                <p className="page-message">Loading resource...</p>
+            </main>
+        );
     }
 
     if (!resource) {
-        return <p>Resource not found.</p>;
+        return (
+            <main className="page-container resource-details-page">
+                <p className="empty-state">Resource not found.</p>
+            </main>
+        );
     }
 
     return (
         <>
 
-            <main className="page-container">
+            <main className="page-container resource-details-page">
                 <section className="resource-details-card">
                     <div className="resource-details">
                         <p>
@@ -152,7 +159,7 @@ export default function ResourceDetailsPage() {
 
                     {error && (
                         <p
-                            className="booking-message booking-message--error"
+                            className="error-message"
                             role="alert"
                         >
                             {error}
@@ -160,7 +167,7 @@ export default function ResourceDetailsPage() {
                     )}
 
                     {successMessage && (
-                        <p className="booking-message booking-message--success">
+                        <p className="success-message">
                             {successMessage}
                         </p>
                     )}

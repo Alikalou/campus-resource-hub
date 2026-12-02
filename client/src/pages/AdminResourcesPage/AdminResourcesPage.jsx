@@ -7,8 +7,6 @@ import {
 } from "../../api/resourcesApi";
 
 import "./AdminResourcesPage.css";
-import "../../styles/buttons.css";
-import "../../styles/forms.css";
 
 import NavBar from "../../components/NavBar";
 import ResourceCreateForm from "../../components/ResourceCreateForm";
@@ -115,16 +113,20 @@ export default function AdminResourcesPage() {
     }
 
     if (isLoading) {
-        return <p>Loading resources...</p>;
+        return (
+            <main className="page-container admin-resources-page">
+                <p className="page-message">Loading resources...</p>
+            </main>
+        );
     }
 
     return (
         <>
 
 
-            <main className="admin-resources-page">
+            <main className="page-container admin-resources-page">
                 <header className="admin-resources-header">
-                    <h1>Admin Resources</h1>
+                    <h1 className="page-header">Admin Resources</h1>
 
                     <button
                         className="primary-button"
@@ -142,7 +144,7 @@ export default function AdminResourcesPage() {
                 </header>
 
                 {error && (
-                    <p role="alert">{error}</p>
+                    <p className="error-message" role="alert">{error}</p>
                 )}
 
                 {showCreateForm && (
@@ -151,7 +153,7 @@ export default function AdminResourcesPage() {
                     />
                 )}
 
-                <section className="filter-section resources-filter">
+                <section className="filter-section">
                     <ResourceFilter
                         categories={resourceTypes}
                         onSearch={handleFilterChange}
@@ -159,11 +161,11 @@ export default function AdminResourcesPage() {
 
                 </section>
 
-                <section className="resources-section">
+                <section className="content-section">
                     <h2>Resources</h2>
 
                     {resources.length === 0 ? (
-                        <p>No resources found.</p>
+                        <p className="empty-state">No resources found.</p>
                     ) : (
                         resources.map((resource) => (
                             <ResourceCard

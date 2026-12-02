@@ -51,7 +51,7 @@ export default function ResourcesPage() {
 
     if (isLoading) {
         return (
-            <main className="resources-page">
+            <main className="page-container resources-page">
                 <p className="page-message">
                     Loading resources...
                 </p>
@@ -61,8 +61,8 @@ export default function ResourcesPage() {
 
     if (error) {
         return (
-            <main className="resources-page">
-                <p className="page-message error-message">
+            <main className="page-container resources-page">
+                <p className="error-message">
                     {error}
                 </p>
             </main>
@@ -71,8 +71,8 @@ export default function ResourcesPage() {
 
     if (resources.length === 0) {
         return (
-            <main className="resources-page">
-                <p className="page-message">
+            <main className="page-container resources-page">
+                <p className="empty-state">
                     No resources found.
                 </p>
             </main>
@@ -82,7 +82,7 @@ export default function ResourcesPage() {
     return (
         <>
 
-            <main className="resources-page">
+            <main className="page-container resources-page">
                 <section className="resources-header">
                     <p className="page-label">
                         Campus Resources
@@ -95,7 +95,7 @@ export default function ResourcesPage() {
                         and choose the resource you want to book.
                     </p>
                 </section>
-                <section className="filter-section resources-filter">
+                <section className="filter-section">
                     <ResourceFilter
                         categories={resourceTypes}
                         onSearch={handleFilterChange}
@@ -112,7 +112,7 @@ export default function ResourcesPage() {
                                     {resource.type}
                                 </span>
 
-                                <h2 className="resource-card-header">{resource.name}</h2>
+                                <h2>{resource.name}</h2>
                             </div>
 
                             <div className="resource-details">

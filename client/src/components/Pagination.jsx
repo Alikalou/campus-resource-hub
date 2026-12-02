@@ -7,6 +7,7 @@ export default function Pagination({
 }) {
     return (
         <MuiPagination
+            className="pagination-container"
             count={totalPages}
             page={currentPage}
             onChange={(event, page) => onPageChange(page)}

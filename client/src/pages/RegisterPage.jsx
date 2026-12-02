@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { register } from "../api/authApi";
 import "../styles/auth.css";
-import "../styles/buttons.css";
-import "../styles/forms.css";
 
 export default function RegisterPage() {
     const navigate = useNavigate();

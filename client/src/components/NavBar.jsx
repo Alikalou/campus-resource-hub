@@ -4,8 +4,7 @@ import {
     useLocation
 } from "react-router"
 
-import "../styles/NavBar.css";
-import "../styles/buttons.css";
+import "../styles/Navbar.css";
 
 const NAV_LINKS = [
     {

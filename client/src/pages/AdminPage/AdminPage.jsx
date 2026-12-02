@@ -10,7 +10,7 @@ export default function AdminPage() {
 
             <main className="admin-page">
                 <section className="admin-header">
-                    <p className="admin-label">
+                    <p className="page-label">
                         Administration
                     </p>
 

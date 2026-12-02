@@ -4,9 +4,9 @@
 
     padding: 1.3rem 2.5rem;
 
-    background-color: #ffffff;
+    background-color: var(--surface);
 
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--line);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
@@ -14,7 +14,7 @@
 .navbar-brand {
     margin-right: 3rem;
 
-    color: #1f2937;
+    color: var(--ink);
 
     font-size: 1.4rem;
     font-weight: 700;
@@ -36,7 +36,7 @@
 .navbar-account a {
     padding: 0.55rem 0.9rem;
 
-    color: #4b5563;
+    color: var(--muted);
 
     font-size: 0.95rem;
     font-weight: 500;
@@ -53,8 +53,8 @@
 
 .navbar-links a:hover,
 .navbar-account a:hover {
-    color: #111827;
-    background-color: #f3f4f6;
+    color: var(--teal-deep);
+    background-color: var(--mint);
 
     text-decoration: none;
 }
@@ -71,7 +71,7 @@
 
 
 .account-name {
-    color: #6b7280;
+    color: var(--muted);
 
     font-size: 0.9rem;
     font-weight: 500;

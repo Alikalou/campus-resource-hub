@@ -1,5 +1,6 @@
 .primary-button,
-.secondary-button {
+.secondary-button,
+.danger-button {
     padding: 10px 16px;
     border-radius: 6px;
     border: none;
@@ -9,29 +10,27 @@
 }
 
 .primary-button {
-    background-color: #2563eb;
+    background-color: var(--teal);
     color: white;
 }
 
-.primary-button:hover {
-    background-color: #1d4ed8;
+.primary-button:hover:not(:disabled) {
+    background-color: var(--teal-deep);
 }
 
 .secondary-button {
-    border: 1px solid #cbd5e1;
-    background-color: white;
-    color: #334155;
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
 }
 
-.secondary-button:hover {
-    background-color: #f1f5f9;
+.secondary-button:hover:not(:disabled) {
+    background-color: var(--mint);
 }
 
-.secondary-button:disabled {
-    background-color: #f1f5f9;
-    color: #94a3b8;
-    border-color: #e2e8f0;
-
+.primary-button:disabled,
+.secondary-button:disabled,
+.danger-button:disabled {
     cursor: not-allowed;
 
     opacity: 0.65;
