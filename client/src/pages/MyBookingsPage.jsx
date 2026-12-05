@@ -5,6 +5,8 @@ import {
     cancelBooking,
 } from "../api/bookingsApi";
 
+import { Link } from "react-router";
+
 import BookingCard from "../components/BookingCard";
 import Pagination from "../components/Pagination";
 import BookingFilter from "../components/BookingFilter";
@@ -116,9 +118,11 @@ export default function MyBookingsPage() {
             <section className="content-section">
 
                 {bookings.length === 0 ? (
-                    <p className="empty-state">
-                        You have no bookings.
-                    </p>
+                    <div className="empty-state">
+                        <h2>No bookings to show</h2>
+                        <p>Your requests will appear here once you book a resource.</p>
+                        <Link className="secondary-button" to="/resources">Explore resources</Link>
+                    </div>
                 ) : (
                     <div className="card-list">
                         {bookings.map((booking) => (
