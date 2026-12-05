@@ -42,9 +42,7 @@ The purpose of this project is to build an internal university resource-booking 
 * Postman
 * Visual Studio Code
 
-## MVP Features
-
-The minimum viable product will include:
+## Features
 
 * User registration and login
 * Resource listing and resource details
@@ -52,6 +50,8 @@ The minimum viable product will include:
 * Booking conflict detection
 * A “My Bookings” page
 * An admin booking approval queue
+* An admin dashboard with resource, booking, and pending request counts
+* Automatic expiration for pending requests at their scheduled start time
 * Resource management for administrators
 * Loading, empty, and error states
 * Two user roles—User and Admin—with role-based permissions
@@ -68,7 +68,7 @@ campus-resource-hub/
 │   └── ...
 └── client/
     ├── package.json
-    ├── vite.config.ts
+    ├── vite.config.js
     └── src/
 ```
 
@@ -76,11 +76,39 @@ campus-resource-hub/
 
 Before running the project, install:
 
-* Node.js LTS
+* Node.js 24 LTS
 * Git
 * Docker Desktop
-* Visual Studio Code or Cursor
-* Postman
+
+## Run locally
+
+From the repository root, copy `server/.env.example` to `server/.env` and
+`client/.env.example` to `client/.env`. Set a local `JWT_SECRET` and add
+`CLIENT_URL=http://localhost:5173` to `server/.env`.
+
+```sh
+docker compose up -d postgres
+npm --prefix server ci
+npm --prefix client ci
+npm --prefix server run db:migrate
+```
+
+For demo data, run `npm --prefix server run db:seed`. The seed replaces the
+development users, resources, bookings, and audit logs. It prints the demo
+credentials and schedules sample bookings in the seeding process's timezone.
+
+Start the API and frontend in separate terminals from the repository root.
+
+```sh
+npm --prefix server run dev
+npm --prefix client run dev
+```
+
+Open `http://localhost:5173`. To check the frontend production build, run
+`npm --prefix client run build`. The server integration tests require a
+separate PostgreSQL database and a `server/.env.test` file based on
+`server/.env.test.example`. Run `npm --prefix server run db:migrate:test`
+before `npm --prefix server test`.
 
 ## Completed
 
@@ -102,7 +130,7 @@ A typical request flows through the application as follows:
 Route → Middleware → Controller → Validation → Service → Data Layer → PostgreSQL
 
 - **Routes** define API endpoints and connect them to middleware and controllers.
-- **Middleware** handles shared request concerns, such as temporary user identification.
+- **Middleware** handles shared concerns such as JWT authentication and role checks.
 - **Controllers** read request data, call the appropriate service, and send HTTP responses.
 - **Validation** checks and normalizes incoming request data.
 - **Services** contain business rules, such as verifying users and resources and detecting booking conflicts.
@@ -112,7 +140,7 @@ Route → Middleware → Controller → Validation → Service → Data Layer �
 For example, creating a booking follows this flow:
 
 POST /bookings
-→ temporary user middleware
+→ JWT authentication middleware
 → booking controller
 → booking validation
 → booking service
@@ -125,5 +153,5 @@ POST /bookings
 - [Resource model](server/docs/resource-model.md)
 - [Booking model](server/docs/booking-model.md)
 - [User model](server/docs/user-model.md)
-- [audit log model](server/docs/audit-log-model.md)
+- [Audit log model](server/docs/audit-log-model.md)
 - [Integration tests](server/docs/integration-tests.md)
