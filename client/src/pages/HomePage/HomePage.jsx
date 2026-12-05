@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { useState } from "react";
 import campusIllustration from "../../assets/campus-Illustration.svg";
 import { ArrowRight, BookOpenCheck, Building2, CalendarDays, Compass, Search } from "lucide-react";
 
@@ -7,10 +6,7 @@ import { ArrowRight, BookOpenCheck, Building2, CalendarDays, Compass, Search } f
 import "./HomePage.css";
 
 export default function HomePage() {
-    const [isAuthenticated, setIsAuthenticated] =
-        useState(
-            Boolean(localStorage.getItem("token"))
-        );
+    const isAuthenticated = Boolean(localStorage.getItem("token"));
     const storedUser = localStorage.getItem("user");
 
     const user =

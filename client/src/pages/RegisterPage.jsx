@@ -47,7 +47,7 @@ export default function RegisterPage() {
     }
 
     return (
-        <main className="auth-page" onSubmit={handleSubmit}>
+        <main className="auth-page">
             <section className="auth-card">
                 <h1>Create Account</h1>
 
@@ -56,7 +56,7 @@ export default function RegisterPage() {
                     campus resources.
                 </p>
 
-                <form className="auth-form">
+                <form className="auth-form" onSubmit={handleSubmit}>
                     <div className="form-field">
                         <label htmlFor="name">
                             Name
@@ -102,11 +102,14 @@ export default function RegisterPage() {
                         />
                     </div>
 
+                    {error && <p className="error-message" role="alert">{error}</p>}
+
                     <button
                         className="primary-button"
                         type="submit"
+                        disabled={isSubmitting}
                     >
-                        Create Account
+                        {isSubmitting ? "Creating account…" : "Create Account"}
                     </button>
                 </form>
             </section>

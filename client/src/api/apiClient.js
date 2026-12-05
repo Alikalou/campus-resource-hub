@@ -47,7 +47,8 @@ export async function apiRequest(path, options = {}) {
     } catch (error) {
         if (error instanceof TypeError) {
             throw new Error(
-                "Unable to connect to the server. Please try again later."
+                "Unable to connect to the server. Please try again later.",
+                { cause: error }
             );
         }
 
