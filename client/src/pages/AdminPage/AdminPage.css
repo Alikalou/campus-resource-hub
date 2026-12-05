@@ -1,62 +1,118 @@
-.admin-page {
-    width: min(1100px, 90%);
-    margin: 0 auto;
-    padding: 4rem 0;
+﻿.admin-page {
+    width: min(1100px, calc(100% - 32px));
+    margin-inline: auto;
+    padding: 48px 0 64px;
 }
 
 .admin-header {
     max-width: 650px;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 }
 
 .admin-header h1 {
-    margin-bottom: 1rem;
-
-    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
 }
 
-.admin-header p {
+.admin-header > p:last-child {
+    margin: 0;
+    color: var(--muted);
     line-height: 1.6;
 }
 
+.admin-summary,
 .admin-actions {
     display: grid;
+    gap: 1rem;
+}
 
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+.admin-summary {
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    margin-bottom: 1.5rem;
+}
 
-    gap: 1.5rem;
+.admin-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+.admin-metric,
+.admin-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.admin-metric {
+    padding: 1.25rem;
+}
+
+.admin-metric--pending {
+    background-color: var(--mint);
+}
+
+.admin-metric-icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    color: var(--teal);
+    background-color: var(--mint);
+    border-radius: 8px;
+}
+
+.admin-metric--pending .admin-metric-icon {
+    background-color: var(--surface);
+}
+
+.admin-metric h2 {
+    margin: 0.75rem 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.admin-metric p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.admin-summary[aria-busy="false"] .admin-metric p {
+    font-size: clamp(1.25rem, 3vw, 2rem);
 }
 
 .admin-card {
-    padding: 2rem;
-
-    border: 1px solid var(--line);
-    border-radius: 15px;
-
-    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
     color: inherit;
-    background-color: var(--surface);
-    transition: transform 0.2s ease,
-        box-shadow 0.2s ease;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.admin-card:hover {
+.admin-card:hover,
+.admin-card:focus-visible {
     transform: translateY(-3px);
-
     box-shadow: var(--shadow);
 }
 
 .admin-card h2 {
-    margin-bottom: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
 }
 
 .admin-card p {
-    margin-bottom: 1.5rem;
-
+    margin: 0 0 1.25rem;
+    color: var(--muted);
     line-height: 1.6;
 }
 
 .admin-card span {
-    font-weight: 600;
+    margin-top: auto;
+    color: var(--teal);
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .admin-page {
+        padding-block: 32px 48px;
+    }
 }
