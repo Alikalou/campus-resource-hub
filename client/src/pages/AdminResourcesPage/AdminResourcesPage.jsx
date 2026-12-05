@@ -8,7 +8,6 @@ import {
 
 import "./AdminResourcesPage.css";
 
-import NavBar from "../../components/NavBar";
 import ResourceCreateForm from "../../components/ResourceCreateForm";
 import ResourceCard from "../../components/ResourceCard";
 import Pagination from "../../components/Pagination";

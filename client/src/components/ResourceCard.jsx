@@ -23,26 +23,24 @@ export default function ResourceCard({
                     <div className="resource-details">
                         <p>
                             <span className="resource-label">
-                                Type:
-                            </span>{" "}
+                                Type
+                            </span>
                             {resource.type}
                         </p>
 
                         <p>
                             <span className="resource-label">
-                                Location:
-                            </span>{" "}
+                                Location
+                            </span>
                             {resource.location}
                         </p>
 
-                        {resource.capacity != null && (
-                            <p>
-                                <span className="resource-label">
-                                    Capacity:
-                                </span>{" "}
-                                {resource.capacity}
-                            </p>
-                        )}
+                        <p>
+                            <span className="resource-label">
+                                Capacity
+                            </span>
+                            {resource.capacity ?? "Not specified"}
+                        </p>
                     </div>
 
                     <button
