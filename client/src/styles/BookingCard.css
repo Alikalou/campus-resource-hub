@@ -127,6 +127,7 @@
 }
 
 .booking-status--rejected,
+.booking-status--expired,
 .booking-status--cancelled {
     background-color: #f8eae7;
     color: #a12020;

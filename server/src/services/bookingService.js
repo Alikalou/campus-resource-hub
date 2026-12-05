@@ -148,6 +148,7 @@ export async function updateBookingStatus({
 }) {
     const client = await pool.connect();
     try {
+        await client.query("BEGIN");
         const existingBooking = await findBookingById(bookingId, client);
 
         if (existingBooking === null) {
@@ -160,7 +161,7 @@ export async function updateBookingStatus({
 
         if (existingBooking.status !== "pending") {
             throw new AppError(
-                "Only pending bookings can be approved or rejected.",
+                "Only pending bookings that have not started can be approved or rejected.",
                 409,
                 ERROR_CODES.INVALID_BOOKING_STATUS_TRANSITION
             );
@@ -169,12 +170,12 @@ export async function updateBookingStatus({
         const updatedBooking = await updateBookingStatusRepo({
             bookingId,
             status,
-            client
+            db: client
         });
 
         if (updatedBooking === null) {
             throw new AppError(
-                "The booking status was changed by another request.",
+                "The booking has expired or its status changed. Refresh the list to see its current status.",
                 409,
                 ERROR_CODES.BOOKING_STATUS_CONFLICT
             );
@@ -245,6 +246,14 @@ export async function cancelBooking(bookingId) {
         );
     }
 
+    if (existingBooking.status === "expired") {
+        throw new AppError(
+            "An expired booking cannot be cancelled.",
+            409,
+            ERROR_CODES.INVALID_BOOKING_STATUS_TRANSITION
+        );
+    }
+
     if (existingBooking.status === "rejected") {
         throw new AppError(
             "Booking is already rejected.",
@@ -256,9 +265,9 @@ export async function cancelBooking(bookingId) {
 
     if (cancelledBooking === null) {
         throw new AppError(
-            "Failed to cancel booking.",
-            500,
-            ERROR_CODES.INTERNAL_SERVER_ERROR
+            "The booking is no longer available to cancel.",
+            409,
+            ERROR_CODES.INVALID_BOOKING_STATUS_TRANSITION
         );
     }
 

@@ -1,5 +1,11 @@
 import pool from "../../database/pool.js";
 
+const bookingStatus = `CASE
+    WHEN bookings.status = 'pending' AND bookings.start_time <= statement_timestamp()
+        THEN 'expired'
+    ELSE bookings.status::text
+END`;
+
 export async function findBookings({
     userId,
     limit,
@@ -22,7 +28,7 @@ export async function findBookings({
     if (status) {
         values.push(status);
         conditions.push(
-            `bookings.status = $${values.length}`
+            `(${bookingStatus}) = $${values.length}`
         );
     }
 
@@ -62,7 +68,7 @@ export async function findBookings({
                 bookings.resource_id,
                 bookings.start_time,
                 bookings.end_time,
-                bookings.status,
+                ${bookingStatus} AS status,
                 bookings.created_at,
                 resources.name AS resource_name,
                 resources.type AS resource_type,
@@ -106,7 +112,7 @@ export async function findBookingConflict({
                 SELECT 1
                 FROM bookings
                 WHERE resource_id = $1
-                  AND status IN ('pending', 'approved')
+                  AND (status = 'approved' OR (status = 'pending' AND start_time > statement_timestamp()))
                   AND start_time < $3
                   AND end_time > $2
             ) AS has_conflict
@@ -124,14 +130,17 @@ export async function findBookingConflict({
 export async function findBookingById(bookingId, db = pool) {
     const result = await db.query(
         `
-            SELECT *
+            SELECT *, ${bookingStatus} AS effective_status
             FROM bookings
             WHERE id = $1
         `,
         [bookingId]
     );
 
-    return result.rows[0] ?? null;
+    if (result.rows.length === 0) return null;
+
+    const { effective_status, ...booking } = result.rows[0];
+    return { ...booking, status: effective_status };
 }
 
 export async function createBooking({
@@ -141,7 +150,7 @@ export async function createBooking({
     endTime,
     status,
 }) {
-    if (status = "pending") {
+    if (status === "pending") {
         const result = await pool.query(
             `
             INSERT INTO bookings (
@@ -200,6 +209,7 @@ export async function updateBookingStatus({
             SET status = $1
             WHERE id = $2
               AND status = 'pending'
+              AND start_time > clock_timestamp()
             RETURNING
                 id,
                 user_id,
@@ -225,6 +235,7 @@ export async function cancelBooking(bookingId) {
             UPDATE bookings
             SET status = 'cancelled'
             WHERE id = $1
+              AND (status <> 'pending' OR start_time > clock_timestamp())
             RETURNING
                 id,
                 user_id,

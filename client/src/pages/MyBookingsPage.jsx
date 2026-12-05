@@ -32,6 +32,7 @@ export default function MyBookingsPage() {
         { label: "Approved", value: "approved" },
         { label: "Rejected", value: "rejected" },
         { label: "Cancelled", value: "cancelled" },
+        { label: "Expired", value: "expired" },
     ];
 
 

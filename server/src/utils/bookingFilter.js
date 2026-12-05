@@ -3,6 +3,7 @@ const VALID_BOOKING_STATUSES = [
     "approved",
     "rejected",
     "cancelled",
+    "expired",
 ];
 
 export function parseBookingFilters(query) {
