@@ -55,22 +55,25 @@ export default function BookingFilter({ categories, onSearch }) {
                     }
                     placeholder="Search booking by resource name..."
                 />
+                <div>
 
-                <DatePicker
-                    selected={start}
-                    onChange={(date) => setStart(date)}
-                    showTimeSelect
-                    dateFormat="Pp"
-                    placeholderText="start date..."
-                />
-
-                <DatePicker
-                    selected={end}
-                    onChange={(date) => setEnd(date)}
-                    showTimeSelect
-                    dateFormat="Pp"
-                    placeholderText="end date..."
-                />
+                    <DatePicker
+                        selected={start}
+                        onChange={(date) => setStart(date)}
+                        showTimeSelect
+                        dateFormat="Pp"
+                        placeholderText="start date..."
+                    />
+                </div>
+                <div>
+                    <DatePicker
+                        selected={end}
+                        onChange={(date) => setEnd(date)}
+                        showTimeSelect
+                        dateFormat="Pp"
+                        placeholderText="end date..."
+                    />
+                </div>
 
                 <button className="primary-button" type="submit" aria-label="Filter bookings">
                     <Search size={18} />
