@@ -1,5 +1,6 @@
 import {
     Link,
+    NavLink,
     useNavigate,
 } from "react-router"
 
@@ -76,12 +77,12 @@ export default function NavBar({ onLogout }) {
 
             <nav className="navbar-links">
                 {visibleLinks.map((link) => (
-                    <Link
+                    <NavLink
                         key={link.path}
                         to={link.path}
                     >
                         {link.label}
-                    </Link>
+                    </NavLink>
                 ))}
             </nav>
             <div className="navbar-account">

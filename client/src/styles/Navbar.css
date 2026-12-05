@@ -52,11 +52,16 @@
 
 
 .navbar-links a:hover,
+.navbar-links a.active,
 .navbar-account a:hover {
     color: var(--teal-deep);
     background-color: var(--mint);
 
     text-decoration: none;
+}
+
+.navbar-links a.active {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
 
 
