@@ -76,6 +76,10 @@ async function seed() {
 
         await client.query("BEGIN");
 
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        await client.query("SELECT set_config('TimeZone', $1, true)", [timeZone]);
+        console.log(`Scheduling sample bookings in ${timeZone}.`);
+
         /*
          * This makes the seed repeatable.
          *
@@ -172,8 +176,7 @@ async function seed() {
         /*
          * Sample bookings
          *
-         * The dates are relative to the day the seed runs, so the
-         * sample bookings do not become permanently outdated.
+         * Dates and times use the seeder's local time zone.
          *
          * These bookings do not overlap for the same resource.
          */
